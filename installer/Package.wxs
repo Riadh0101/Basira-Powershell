@@ -1,0 +1,35 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <!-- Per-user install: no administrator rights needed. -->
+  <Package Name="Basira-PowerShell" Manufacturer="Basira" Version="$(var.Version)" Scope="perUser"
+           UpgradeCode="7d1b4a6e-3c52-4f0e-9a8b-5e2f1c6d9b40">
+    <MajorUpgrade DowngradeErrorMessage="A newer version is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <Icon Id="app.ico" SourceFile="..\src\Basira.App\app.ico" />
+    <Property Id="ARPPRODUCTICON" Value="app.ico" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="Basira-PowerShell">
+          <Component Id="App" Guid="2a9c7e14-6b3d-4f81-a5c2-9e0d8b7f4a13">
+            <File Id="AppExe" Source="$(var.Publish)\Basira-PowerShell.exe" />
+            <Shortcut Id="StartMenu" Directory="ProgramMenuFolder" Name="Basira-PowerShell"
+                      Target="[INSTALLFOLDER]Basira-PowerShell.exe" Icon="app.ico" />
+            <RegistryValue Root="HKCU" Key="Software\Basira-PowerShell" Name="installed" Type="integer" Value="1" KeyPath="yes" />
+            <RemoveFolder Id="RemoveInstallFolder" On="uninstall" />
+          </Component>
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <!-- The session service keeps the exe open; stop it (ending its terminals) before files are replaced or removed. -->
+    <CustomAction Id="StopSessionService" FileRef="AppExe" ExeCommand="--stop-broker" Return="ignore" />
+    <InstallExecuteSequence>
+      <Custom Action="StopSessionService" Before="InstallValidate" Condition="Installed" />
+    </InstallExecuteSequence>
+
+    <Feature Id="Main">
+      <ComponentRef Id="App" />
+    </Feature>
+  </Package>
+</Wix>

@@ -1,0 +1,9 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <PropertyGroup>
+    <Version Condition="'$(Version)' == ''">0.9.0</Version>
+    <OutputName>Basira-PowerShell-$(Version)-x64</OutputName>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <DefineConstants>Version=$(Version);Publish=$(MSBuildThisFileDirectory)..\artifacts\publish</DefineConstants>
+    <SuppressIces>ICE38;ICE64;ICE91</SuppressIces><!-- expected for a per-user install -->
+  </PropertyGroup>
+</Project>

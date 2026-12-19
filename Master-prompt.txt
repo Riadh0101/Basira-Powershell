@@ -1,0 +1,214 @@
+# Project: Basira-PowerShell
+## Build a Professional Windows PowerShell Terminal
+
+Act as a senior Windows desktop engineer, PowerShell specialist, software architect, and UI/UX designer.
+
+Develop **Basira-PowerShell**, a modern, production-quality Windows terminal that combines the full functionality of Windows PowerShell with advanced terminal management, persistent sessions, customizable tabs, split panes, themes, and an integrated code editor.
+
+**This must be a fully functional desktop application, not a mockup or simulated terminal.**
+
+## 1. Repository Analysis & Architecture
+
+Start by inspecting the existing repository, identifying its architecture, frameworks, dependencies, build process, and entry points.
+
+Preserve existing working functionality.
+
+Preferred technologies:
+- C# / .NET for Windows integration.
+- Windows ConPTY for terminal processes.
+- xterm.js or an equivalent terminal engine.
+- A modern, responsive desktop UI.
+
+Use a modular, maintainable architecture with clear separation between UI, terminal engine, process management, sessions, settings, and editor.
+
+## 2. Full PowerShell Compatibility
+
+Support genuine execution environments:
+
+- Windows PowerShell 5.1 and PowerShell 7.x.
+- Native Windows commands, CMD, and external executables.
+- Scripts, modules, profiles, and pipelines.
+- Administrative sessions and PowerShell Remoting.
+- SSH, Git, environment variables, and Windows system management.
+- Fully interactive console applications.
+
+Do not simulate, replace, or artificially restrict PowerShell functionality.
+
+## 3. Advanced Tabs & Workspaces
+
+Each tab must have an independent terminal process and support:
+
+- Custom name, color, and icon.
+- Rename, duplicate, close, pin, and reorder.
+- Drag-and-drop tab management.
+- Independent working directory and history.
+- Context menus and keyboard shortcuts.
+
+Provide predefined colors and custom HEX selection.
+
+Persist tab names, colors, order, profiles, directories, and workspace layouts across application restarts.
+
+## 4. Persistent Sessions
+
+Implement a dedicated background session broker.
+
+Requirements:
+- Keep supported PowerShell sessions running when the GUI closes.
+- Reconnect to existing sessions when reopening the application.
+- Restore tabs and session configurations.
+- Close a tab without necessarily terminating its session.
+- Manage, reconnect, and terminate sessions independently.
+- Handle crashes, disconnected brokers, and orphaned processes.
+
+Clearly distinguish GUI closure from Windows shutdown. Do not promise that interactive processes survive a full Windows reboot.
+
+## 5. Split Terminal
+
+Support:
+- Horizontal and vertical splitting.
+- Multiple independent terminal panes.
+- Resizable dividers.
+- Moving terminals between panes.
+- Maximizing and closing individual panes.
+- Opening terminals in the current directory.
+
+## 6. Modern Interface & Themes
+
+Create a professional Fluent-inspired interface drawing inspiration from Windows Terminal, Tabby, and VS Code.
+
+Include themes:
+- Classic, Soft Night, Paper.
+- Dracula, Nord, Catppuccin.
+- One Dark, Monokai, High Contrast.
+
+Allow customization of colors, fonts, cursor, transparency, terminal padding, and background images.
+
+Support Windows Mica/Acrylic where available.
+
+Persist all preferences.
+
+## 7. Integrated Code Editor
+
+Implement a multi-tab editor supporting:
+- PowerShell, JSON, XML, Python, JavaScript, and other common formats.
+- Syntax highlighting, line numbers, and bracket matching.
+- Find and replace, Go to Line, and word wrapping.
+- Save, Save As, and unsaved-change protection.
+- Adjustable zoom and automatic indentation.
+- Execute PowerShell scripts directly from the editor without freezing the UI.
+
+## 8. Productivity & Advanced Features
+
+Include:
+- Command palette and quick launcher.
+- Command history and favorites.
+- Custom command snippets.
+- Workspace management.
+- Terminal search and scrollback.
+- Copy/paste and clipboard integration.
+- Output export and logging.
+- Notifications and configurable status bar.
+- Multiple application windows.
+- System tray and always-on-top mode.
+- Customizable keyboard shortcuts.
+- CPU and memory monitoring.
+
+Ensure Unicode and Arabic text are handled as correctly as the terminal technology permits, including RTL limitations.
+
+## 9. Profile Management
+
+Allow multiple configurable PowerShell profiles with:
+
+- Executable and PowerShell version.
+- Startup directory and command.
+- Custom arguments and environment variables.
+- Administrator mode.
+- Icon and default tab color.
+- Import/export functionality.
+
+## 10. Security & Reliability
+
+- Use Windows Credential Manager or DPAPI for sensitive data.
+- Secure IPC between the GUI and session broker.
+- Protect named pipes and validate requests.
+- Never store passwords in plaintext.
+- Never elevate privileges silently.
+- Avoid unnecessary local APIs.
+- Prevent command injection in application-managed operations.
+
+Maintain normal PowerShell capabilities.
+
+Ensure responsive UI, asynchronous operations, efficient memory usage, fast startup, and reliable process lifecycle management.
+
+## 11. Settings & Distribution
+
+Provide organized settings for Appearance, Terminal, Tabs, Sessions, Profiles, Editor, Shortcuts, Security, and Advanced.
+
+Support:
+- Windows 10/11 where technically supported.
+- x64 builds.
+- Self-contained deployment.
+- Single-file executable where practical.
+- Professional installer and uninstaller.
+- Application metadata and versioning.
+- Offline operation for normal terminal functionality.
+
+## 12. Phased Implementation
+
+Do not implement everything in one enormous code change.
+
+Follow these phases:
+
+1. Repository inspection, architecture, application shell, and real PowerShell terminal.
+2. Independent tabs, customization, and persistence.
+3. Split panes and profile management.
+4. Background session broker and reconnection.
+5. Themes and appearance settings.
+6. Integrated code editor.
+7. Productivity features and logging.
+8. Security, performance, recovery, and comprehensive testing.
+9. Release packaging and installer.
+
+Each phase must be implemented, tested, and documented before proceeding.
+
+## 13. Testing & Delivery
+
+Test actual functionality, including:
+
+- Multiple independent PowerShell tabs.
+- Tab customization and restoration.
+- GUI restart and session reconnection.
+- Split panes and interactive applications.
+- PowerShell 5.1 and 7.x.
+- Native Windows commands.
+- Scripts and editor functionality.
+- Theme and settings persistence.
+- Unicode and Arabic text.
+- Elevated sessions and process recovery.
+
+Deliver:
+- Complete source code.
+- Working Windows application.
+- Build and installation instructions.
+- Architecture and user documentation.
+- Test results and known limitations.
+
+Never report an untested feature as implemented. No placeholder buttons or simulated functionality.
+
+## FINAL INSTRUCTION
+
+Start by inspecting the existing repository.
+
+First report:
+1. Current architecture and technology.
+2. Existing functionality.
+3. Technical limitations and risks.
+4. Proposed architecture and implementation roadmap.
+
+Then begin implementing the project phase by phase.
+
+**Priorities:** A genuine PowerShell terminal, independent customizable tabs, reliable persistent sessions, and a professional Windows interface.
+
+**Product:** Basira-PowerShell
+
+**Vision:** A complete, modern, customizable PowerShell environment for Windows.

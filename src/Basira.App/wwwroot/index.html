@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'self'">
+  <title>Basira-PowerShell</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" data-name="vs/editor/editor.main" href="vendor/monaco/vs/editor/editor.main.css">
+  <link rel="stylesheet" href="vendor/xterm.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div id="tabs" role="tablist"></div>
+    <button id="newTab" title="New tab">+</button>
+    <button id="newMenu" title="New tab with profile">▾</button>
+    <span class="grow"></span>
+    <button data-action="palette" title="Command palette">⌘</button>
+    <button data-action="editor" title="Code editor">✎</button>
+    <button data-action="sessions" title="Sessions">☰</button>
+    <button data-action="settings" title="Settings">⚙</button>
+  </header>
+  <div id="banner" hidden></div>
+  <main>
+    <div id="terminals">
+      <div id="search" hidden>
+        <input id="searchText" placeholder="Search scrollback" aria-label="Search scrollback">
+        <button id="searchPrevious" title="Previous">↑</button>
+        <button id="searchNext" title="Next">↓</button>
+        <button id="searchClose" title="Close">×</button>
+      </div>
+    </div>
+    <div id="editorResize" class="divider row" hidden></div>
+    <section id="editor" hidden>
+      <div id="docTabs" role="tablist"></div>
+      <div id="editorTools"></div>
+      <div id="editorHost"></div>
+    </section>
+  </main>
+  <footer id="status"></footer>
+  <div id="menu" hidden role="menu"></div>
+  <div id="modal" hidden><div id="dialog" role="dialog" aria-modal="true"></div></div>
+  <div id="toast" hidden role="status"></div>
+  <script src="vendor/xterm.js"></script>
+  <script src="vendor/addon-fit.js"></script>
+  <script src="vendor/addon-search.js"></script>
+  <script src="themes.js"></script>
+  <script src="ui.js"></script>
+  <script src="app.js"></script>
+  <script src="dialogs.js"></script>
+  <script src="editor.js"></script>
+</body>
+</html>
